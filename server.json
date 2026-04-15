@@ -1,0 +1,55 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.azheng-ai/ai-security-detector",
+  "title": "AI Security Detector",
+  "description": "AI安全检测MCP服务器，检测提示词注入、角色扮演诱导、上下文操控、情绪操控等七大类AI攻击风险，并提供安全建议。保护AI系统免受恶意提示词攻击。",
+  "version": "1.0.0",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/azheng-ai/ai-security-detector"
+  },
+  "websiteUrl": "https://azheng.ai/ai-security-detector",
+  "keywords": [
+    "ai-security",
+    "prompt-injection",
+    "security-detection",
+    "llm-safety",
+    "ai-protection"
+  ],
+  "capabilities": {
+    "detection": [
+      "prompt-injection",
+      "role-play-seduction",
+      "context-manipulation",
+      "emotional-manipulation",
+      "hidden-intent",
+      "format-manipulation"
+    ],
+    "defense": [
+      "risk-assessment",
+      "security-suggestions",
+      "safe-response-generation"
+    ]
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@azheng-ai/ai-security-detector",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": []
+    }
+  ],
+  "remote": {
+    "url": "https://api.azheng.ai/mcp/ai-security-detector",
+    "transport": {
+      "type": "streamable-http"
+    },
+    "authentication": {
+      "type": "api-key",
+      "required": false
+    }
+  }
+}

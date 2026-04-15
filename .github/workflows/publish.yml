@@ -1,0 +1,31 @@
+name: Publish to MCP Registry
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # Required for OIDC authentication
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mcp-publisher
+        run: |
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/download/v1.0.0/mcp-publisher_1.0.0_linux_amd64.tar.gz" | tar xz
+          chmod +x mcp-publisher
+          sudo mv mcp-publisher /usr/local/bin/
+
+      - name: Publish to Registry
+        run: |
+          cd ./MCP服务器/src
+          mcp-publisher publish
+        env:
+          # OIDC authentication - no token needed, uses GitHub's OIDC
+          MCP_REGISTRY_AUTH_METHOD: github-oidc
